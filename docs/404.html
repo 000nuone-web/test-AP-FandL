@@ -1,0 +1,33 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+
+  <script>
+    (function () {
+      const base = '/test-AP-FandL';
+      const baseUrl = base ? base + '/' : '/';
+      const pathname = window.location.pathname;
+
+      // リポジトリ名より後ろのパスを取得
+      const route = base && pathname.startsWith(base)
+        ? pathname.slice(base.length) || '/'
+        : pathname;
+
+      // 元のURLを保存
+      sessionStorage.setItem(
+        'spa-redirect',
+        route + window.location.search + window.location.hash
+      );
+
+      // GitHub Pagesのトップへ移動
+      window.location.replace(baseUrl);
+    })();
+  </script>
+</head>
+<body>
+  Redirecting...
+</body>
+</html>
